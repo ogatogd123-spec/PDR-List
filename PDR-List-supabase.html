@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b090a">
+<title>PDR List — Geometry Dash</title>
+<style>
+:root{--bg:#0b090a;--panel:#151112;--panel2:#1d1719;--line:#342326;--red:#e53946;--red2:#a91f2b;--text:#f5eeee;--muted:#a99a9d;--green:#78d69a;--gold:#f2c66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1118 0%,var(--bg) 52%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}a{color:inherit}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0b090aef;backdrop-filter:blur(14px);border-bottom:1px solid #2a1b1e}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.7px;font-size:19px;text-decoration:none}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f04b55,#8c101b);display:grid;place-items:center;box-shadow:0 6px 24px #e5394638;font-weight:1000}
+.navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.navlinks button,.mobile-menu{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px}
+.navlinks button:hover,.navlinks button.active{color:white;background:#281619}.navlinks .submit{background:var(--red);color:white;font-weight:750}.mobile-menu{display:none;font-size:22px}
+.hero{padding:55px 0 28px;text-align:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #5b282e;color:#ff9299;background:#251114;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.5px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:22px 0 14px;letter-spacing:-3px}h1 span{color:var(--red)}
+.hero p{color:var(--muted);max-width:650px;margin:0 auto;line-height:1.7}.hero-actions{display:flex;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:10px;padding:11px 16px;color:white;background:#1b1416;font-weight:750}.btn.primary{background:var(--red);border-color:var(--red)}.btn.secondary{background:#241619}.btn:disabled{opacity:.55;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px auto 0;max-width:650px}.stat{background:#171113;border:1px solid var(--line);border-radius:12px;padding:14px}.stat strong{display:block;font-size:23px}.stat small{color:var(--muted);font-size:11px;letter-spacing:1px}
+main{padding:10px 0 70px}.panel{background:#151112;border:1px solid var(--line);border-radius:15px;padding:20px;margin:20px 0}.panel h2{margin:0 0 7px}.panel p{color:var(--muted);font-size:13px;line-height:1.6}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{display:grid;gap:7px;color:#d8cacc;font-size:12px;font-weight:750}label.full{grid-column:1/-1}
+input,textarea,select{width:100%;background:#0d0a0b;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:white;outline:none}
+textarea{min-height:75px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--red)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:26px 0 17px}.section-head h2{font-size:24px;margin:0 0 5px}.section-head p{color:var(--muted);font-size:13px;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#171113;color:var(--muted);padding:10px 14px;border-radius:9px;font-weight:750}.tab.active{background:#39151a;border-color:#9d303b;color:white}
+.tools{display:flex;gap:10px;margin:16px 0 18px}.search{flex:1;min-width:0}.sort{width:auto;background:#151112;border:1px solid var(--line);color:white;border-radius:10px;padding:0 12px}
+.list{display:grid;gap:10px}.level{display:grid;grid-template-columns:58px 1fr auto;gap:15px;align-items:center;padding:14px;background:linear-gradient(100deg,#1b1416,#120f10);border:1px solid var(--line);border-radius:13px;transition:.18s;color:inherit;text-align:left;width:100%}
+.level:hover{border-color:#84303a;transform:translateY(-2px)}.rank{width:46px;height:46px;border-radius:12px;background:#30151a;color:#ff7d86;display:grid;place-items:center;font-size:18px;font-weight:900}
+.level h3{margin:0 0 5px;font-size:16px}.meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}.level-right{text-align:right}.level-right strong{display:block;font-size:13px}.level-right small{color:var(--muted);font-size:11px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}.notice{font-size:11px!important;color:#d4a8ad!important}
+.badge{display:inline-block;background:#35171c;color:#ff9ba2;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:800}.green{background:#163020;color:#9be2b2}.gold{background:#352b16;color:#f2d48a}
+.footer{border-top:1px solid #2a1b1e;padding:25px 0;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:30;display:none;place-items:center;padding:18px;overflow:auto}.modal-backdrop.show{display:grid}
+.modal{width:min(620px,100%);max-height:90vh;overflow:auto;background:#171113;border:1px solid #633039;border-radius:16px;padding:22px;box-shadow:0 20px 80px #0009}
+.modal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.modal h2{margin:0}.close{background:none;border:0;color:var(--muted);font-size:25px}
+.modal p{color:var(--muted);line-height:1.6;font-size:13px}.modal-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.detail{background:#0e0b0c;border:1px solid var(--line);padding:12px;border-radius:9px}.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail strong{font-size:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#241619;border:1px solid #84303a;padding:12px 17px;border-radius:10px;transition:.25s;z-index:50;font-size:13px;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.muted{color:var(--muted)}
+@media(max-width:700px){.nav{min-height:64px}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:12px 16px 16px;background:#0e0b0c;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks button{text-align:left}.navlinks .submit{margin:0}.mobile-menu{display:block}
+.hero{padding:42px 0 24px}.stats{gap:7px}.stat{padding:11px 5px}.stat strong{font-size:19px}.stat small{font-size:9px}.section-head{align-items:start;flex-direction:column}.tools{flex-direction:column}.sort{padding:11px;width:100%}
+.level{grid-template-columns:44px 1fr;gap:11px;padding:12px}.rank{width:40px;height:40px}.level-right{grid-column:2;text-align:left;display:flex;gap:8px;align-items:center}.form-grid,.auth-grid{grid-template-columns:1fr}label.full{grid-column:auto}.modal-details{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#" aria-label="PDR List home"><span class="logo">P</span><span>PDR <span style="color:#ef5963">LIST</span></span></a>
+  <nav class="navlinks" id="navlinks">
+    <button class="active" data-go="home">Home</button><button data-go="dedicated">Dedicated Levels</button><button data-go="pdr">PDR Levels</button>
+    <button data-go="submit">Submit</button><button class="submit" data-go="submit">Submit a Level +</button>
+    <button id="navAuth">Login / Cadastro</button>
+  </nav><button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">☰</button>
+</div></header>
+
+<section class="hero wrap" id="home">
+  <div class="eyebrow"><span class="dot"></span> GEOMETRY DASH COMMUNITY LIST</div>
+  <h1>PDR <span>LIST</span></h1>
+  <p>Uma coleção comunitária de níveis dedicados ao PDR e níveis da categoria PDR. Explore as listas, descubra criadores e envie seus registros.</p>
+  <div class="hero-actions"><button class="btn primary" data-go="dedicated">Explorar Dedicated Levels</button><button class="btn" data-go="pdr">Explorar PDR Levels</button></div>
+  <div class="stats">
+    <div class="stat"><strong id="statLevels">—</strong><small>NÍVEIS APROVADOS</small></div>
+    <div class="stat"><strong>2</strong><small>CATEGORIAS</small></div>
+    <div class="stat"><strong id="statCreators">—</strong><small>CRIADORES</small></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel" id="authPanel">
+    <div class="row" style="justify-content:space-between"><div><h2 id="authHeading">Entrar ou criar conta</h2><p id="authMessage">Crie uma conta para enviar níveis e registros. O cadastro é aberto.</p></div><span id="roleBadge" class="badge hidden"></span></div>
+    <div id="authForms" class="auth-grid">
+      <form id="loginForm" class="form-grid">
+        <h3 class="full" style="margin:0">Entrar</h3>
+        <label class="full">Usuário ou e-mail<input name="identifier" autocomplete="username" required maxlength="120" placeholder="Seu usuário ou e-mail"></label>
+        <label class="full">Senha<input name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+        <div class="full"><button class="btn primary" type="submit">Entrar</button></div>
+      </form>
+      <form id="signupForm" class="form-grid">
+        <h3 class="full" style="margin:0">Criar conta</h3>
+        <label class="full">Nome de usuário<input name="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" placeholder="Ex.: Player123"></label>
+        <label class="full">E-mail<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="voce@email.com"></label>
+        <label class="full">Senha<input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="Mínimo 6 caracteres"></label>
+        <div class="full"><button class="btn primary" type="submit">Criar conta</button></div>
+      </form>
+    </div>
+    <div id="signedIn" class="hidden"><p id="signedText"></p><div class="row"><button class="btn secondary" id="logoutBtn" type="button">Sair da conta</button><button class="btn" id="refreshBtn" type="button">Atualizar perfil</button></div></div>
+    <p class="notice">O Supabase pode enviar um e-mail de confirmação antes do primeiro login. Nunca compartilhe sua senha.</p>
+  </section>
+
+  <div class="section-head" id="listHeading"><div><h2 id="listTitle">Dedicated Levels</h2><p id="listSubtitle">Níveis criados pela comunidade em homenagem ao PDR.</p></div>
+    <div class="tabs"><button class="tab active" data-category="dedicated">Dedicated Levels</button><button class="tab" data-category="pdr">PDR Levels</button></div>
+  </div>
+  <div class="tools"><input class="search" id="search" type="search" placeholder="Buscar níveis, criadores ou verificadores...">
+    <select class="sort" id="sort" aria-label="Ordenar níveis"><option value="rank">Ordenar: Ranking</option><option value="name">Ordenar: Nome</option><option value="creator">Ordenar: Criador</option></select>
+  </div>
+  <div class="list" id="levelList"><div class="empty">Carregando níveis aprovados...</div></div>
+
+  <section class="panel" id="submit">
+    <h2>Enviar um nível</h2><p>Os envios ficam pendentes até serem analisados por um moderador.</p>
+    <form id="submitForm" class="form-grid">
+      <label>Nome do nível<input name="name" required maxlength="80" placeholder="Nome exato do nível"></label>
+      <label>Criador<input name="creator" required maxlength="60" placeholder="Criador"></label>
+      <label>Categoria<select name="category"><option value="dedicated">Dedicated Levels</option><option value="pdr">PDR Levels</option></select></label>
+      <label>Geometry Dash ID<input name="gd_id" required inputmode="numeric" pattern="[0-9]+" placeholder="ID numérico"></label>
+      <label>Verificador<input name="verifier" maxlength="60" placeholder="Verificador"></label>
+      <label>Dificuldade<input name="difficulty" maxlength="40" placeholder="Ex.: Extreme Demon"></label>
+      <div class="full"><button class="btn primary" type="submit">Enviar para aprovação</button></div>
+    </form>
+  </section>
+
+  <section class="panel hidden" id="staffPanel">
+    <div class="row" style="justify-content:space-between"><div><h2>Painel de moderação</h2><p>Aprove ou rejeite níveis e registros enviados pela comunidade.</p></div><button class="btn" id="staffRefresh" type="button">Atualizar fila</button></div>
+    <h3>Níveis pendentes</h3><div id="pendingLevels" class="list"><div class="empty">Nenhum item carregado.</div></div>
+    <h3 style="margin-top:22px">Registros pendentes</h3><div id="pendingRecords" class="list"><div class="empty">Nenhum item carregado.</div></div>
+    <div id="userAdmin" class="hidden"><h3 style="margin-top:22px">Gerenciar cargos</h3><p class="notice">A alteração de cargos deve ser feita por uma operação administrativa segura no banco; não é disponibilizada para membros pelo navegador.</p></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-inner"><span><strong style="color:#fff">PDR LIST</strong> · Projeto comunitário não oficial de Geometry Dash.</span><span>Não afiliado à RobTop Games.</span></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-top"><h2 id="modalTitle">Detalhes do nível</h2><button class="close" id="closeModal" aria-label="Fechar">×</button></div>
+  <p id="modalDescription"></p><div class="modal-details" id="modalDetails"></div>
+  <div id="recordsArea"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* CONFIGURAÇÃO: mantenha aqui somente a chave PUBLICÁVEL sb_publishable_.
+   Nunca coloque sb_secret ou service_role neste arquivo. */
+const SUPABASE_URL = "https://bdznsohhhhwexjcjvshnp.supabase.co";
+const SUPABASE_KEY = "COLE_SUA_CHAVE_PUBLICA_sb_publishable_AQUI";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let levels = [];
+let currentUser = null;
+let currentProfile = null;
+let category = "dedicated";
+let activeLevel = null;
+
+const $ = id => document.getElementById(id);
+const list = $("levelList"), search = $("search"), sort = $("sort");
+const staffRoles = ["moderator","admin","owner"];
+
+function toast(message){const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3200);}
+function esc(value){return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isStaff(){return !!currentProfile && staffRoles.includes(currentProfile.role);}
+function niceRole(role){return ({member:"Membro",moderator:"Moderador",admin:"Administrador",owner:"Owner"})[role] || "Membro";}
+
+async function loadLevels(){
+  list.innerHTML='<div class="empty">Carregando níveis aprovados...</div>';
+  const {data,error}=await supabaseClient.from("levels")
+    .select("id,gd_id,name,creator,verifier,difficulty,position,status,category,created_at")
+    .eq("status","approved");
+  if(error){list.innerHTML='<div class="empty">Não foi possível carregar os níveis. Verifique a conexão e as políticas RLS.</div>';toast("Erro ao carregar níveis: "+error.message);return;}
+  levels=data||[];
+  render();
+  $("statLevels").textContent=levels.length;
+  $("statCreators").textContent=new Set(levels.map(x=>x.creator).filter(Boolean)).size;
+}
+
+function render(){
+  $("listTitle").textContent=category==="dedicated"?"Dedicated Levels":"PDR Levels";
+  $("listSubtitle").textContent=category==="dedicated"?"Níveis feitos pela comunidade em homenagem ao PDR.":"Níveis da categoria PDR.";
+  document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
+  let items=levels.filter(x=>x.category===category);
+  const q=search.value.trim().toLowerCase();
+  items=items.filter(x=>[x.name,x.creator,x.verifier,x.difficulty,x.gd_id].join(" ").toLowerCase().includes(q));
+  if(sort.value==="name")items.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort.value==="creator")items.sort((a,b)=>(a.creator||"").localeCompare(b.creator||""));
+  else items.sort((a,b)=>(a.position??999999)-(b.position??999999));
+  list.innerHTML="";
+  if(!items.length){list.innerHTML='<div class="empty">Ainda não há níveis aprovados nesta categoria.</div>';return;}
+  items.forEach((level,index)=>{
+    const card=document.createElement("button");card.className="level";card.type="button";
+    const rank=level.position ?? index+1;
+    card.innerHTML=`<div class="rank">#${esc(rank)}</div><div><h3>${esc(level.name)}</h3><div class="meta"><span>Criador: ${esc(level.creator||"—")}</span><span>Verificador: ${esc(level.verifier||"—")}</span></div></div><div class="level-right"><strong>${esc(level.difficulty||"Não definida")}</strong><small>Ver detalhes ↗</small></div>`;
+    card.addEventListener("click",()=>openLevel(level));list.appendChild(card);
+  });
+}
+
+async function refreshProfile(){
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  currentUser=session?.user||null;currentProfile=null;
+  if(currentUser){
+    const {data,error}=await supabaseClient.from("profiles").select("id,username,role").eq("id",currentUser.id).maybeSingle();
+    if(error)toast("Não foi possível carregar o perfil: "+error.message);
+    currentProfile=data||{id:currentUser.id,username:currentUser.user_metadata?.username||currentUser.email,role:"member"};
+  }
+  updateAuthUI();
+}
+function updateAuthUI(){
+  $("authForms").classList.toggle("hidden",!!currentUser);
+  $("signedIn").classList.toggle("hidden",!currentUser);
+  $("staffPanel").classList.toggle("hidden",!isStaff());
+  $("userAdmin").classList.toggle("hidden",!currentProfile||!["owner","admin"].includes(currentProfile.role));
+  $("roleBadge").classList.toggle("hidden",!currentUser);
+  if(currentUser){
+    const username=currentProfile?.username||currentUser.email;
+    $("authHeading").textContent="Conta conectada";
+    $("authMessage").textContent="Você está conectado ao PDR List.";
+    $("signedText").textContent=`Conectado como ${username} · Cargo: ${niceRole(currentProfile?.role)}`;
+    $("roleBadge").textContent=niceRole(currentProfile?.role);
+    $("navAuth").textContent=username;
+  }else{
+    $("authHeading").textContent="Entrar ou criar conta";
+    $("authMessage").textContent="Crie uma conta para enviar níveis e registros. O cadastro é aberto.";
+    $("navAuth").textContent="Login / Cadastro";
+    $("roleBadge").textContent="";
+  }
+}
+
+$("signupForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget);
+  const username=String(f.get("username")).trim();
+  const email=String(f.get("email")).trim().toLowerCase();
+  const password=String(f.get("password"));
+  if(!/^[A-Za-z0-9_]{3,24}$/.test(username)){toast("Use 3–24 caracteres: letras, números ou _.");return;}
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{data:{username}}});
+  if(error){toast("Erro no cadastro: "+error.message);return;}
+  e.currentTarget.reset();
+  if(data.session){await refreshProfile();toast("Conta criada!");}
+  else toast("Cadastro iniciado! Confirme seu e-mail e depois entre.");
+});
+
+$("loginForm").addEventListener("submit",async e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget);
+  const identifier=String(f.get("identifier")).trim();
+  const password=String(f.get("password"));
+  const {data,error}=await supabaseClient.functions.invoke("login",{body:{identifier,password}});
+  if(error){toast("Falha no login: "+(error.message||"verifique os dados"));return;}
+  if(!data?.access_token||!data?.refresh_token){toast(data?.error||"A função login não retornou a sessão. Confira o código da Edge Function.");return;}
+  const {error:sessionError}=await supabaseClient.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+  if(sessionError){toast("Não foi possível iniciar a sessão: "+sessionError.message);return;}
+  e.currentTarget.reset();await refreshProfile();toast("Login realizado!");
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){toast(error.message);return;}
+  await refreshProfile();toast("Você saiu da conta.");
+});
+$("refreshBtn").addEventListener("click",refreshProfile);
+supabaseClient.auth.onAuthStateChange(()=>{setTimeout(refreshProfile,0);});
+
+$("submitForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentUser){toast("Entre na sua conta antes de enviar um nível.");$("authPanel").scrollIntoView({behavior:"smooth"});return;}
+  const f=new FormData(e.currentTarget);
+  const payload={
+    gd_id:Number(f.get("gd_id")),name:String(f.get("name")).trim(),
+    creator:String(f.get("creator")).trim(),verifier:String(f.get("verifier")).trim()||null,
+    difficulty:String(f.get("difficulty")).trim()||null,category:String(f.get("category")),
+    status:"pending"
+  };
+  const {error}=await supabaseClient.from("levels").insert(payload);
+  if(error){toast("Erro ao enviar: "+error.message);return;}
+  e.currentTarget.reset();toast("Nível enviado! Aguarde a aprovação da moderação.");
+  if(isStaff())loadPending();
+});
+
+async function openLevel(level){
+  activeLevel=level;
+  $("modalTitle").textContent=level.name;
+  $("modalDescription").textContent="Detalhes do nível e registros aprovados.";
+  const details=[["Posição",level.position?("#"+level.position):"A definir"],["Categoria",level.category==="dedicated"?"Dedicated Levels":"PDR Levels"],["Criador",level.creator||"—"],["Verificador",level.verifier||"—"],["Dificuldade",level.difficulty||"Não definida"],["Geometry Dash ID",level.gd_id]];
+  $("modalDetails").innerHTML=details.map(([k,v])=>`<div class="detail"><small>${esc(k)}</small><strong>${esc(v)}</strong></div>`).join("");
+  $("recordsArea").innerHTML='<h3>Registros</h3><div class="empty">Carregando registros...</div>';
+  $("modalBackdrop").classList.add("show");
+  const {data,error}=await supabaseClient.from("records").select("id,user_id,percent,video_url,status,created_at,profiles(username)").eq("level_id",level.id).eq("status","approved").order("percent",{ascending:false});
+  if(error){$("recordsArea").innerHTML='<h3>Registros</h3><div class="empty">Não foi possível carregar registros.</div>';return;}
+  const rows=data||[];
+  $("recordsArea").innerHTML='<h3>Registros aprovados</h3>'+(rows.length?rows.map(r=>`<div class="detail row" style="justify-content:space-between;margin:7px 0"><strong>${esc(r.percent)}%</strong><span>${esc(r.profiles?.username||"Jogador")}</span>${r.video_url?`<a target="_blank" rel="noopener" href="${esc(r.video_url)}">Vídeo ↗</a>`:""}</div>`).join(""):'<div class="empty">Nenhum registro aprovado ainda.</div>');
+  if(currentUser){
+    const form=document.createElement("form");form.className="form-grid";form.style.marginTop="18px";
+    form.innerHTML='<h3 class="full">Enviar meu registro</h3><label>Porcentagem<input name="percent" type="number" min="0" max="100" step="0.01" required placeholder="100"></label><label>Vídeo (URL)<input name="video_url" type="url" placeholder="https://..."></label><div class="full"><button class="btn primary" type="submit">Enviar registro</button></div>';
+    form.addEventListener("submit",async ev=>{
+      ev.preventDefault();const fd=new FormData(form);
+      const {error:insertError}=await supabaseClient.from("records").insert({level_id:level.id,user_id:currentUser.id,percent:Number(fd.get("percent")),video_url:String(fd.get("video_url")).trim()||null,status:"pending"});
+      if(insertError){toast("Erro ao enviar registro: "+insertError.message);return;}
+      form.reset();toast("Registro enviado para aprovação.");if(isStaff())loadPending();
+    });
+    $("recordsArea").appendChild(form);
+  }else{
+    $("recordsArea").insertAdjacentHTML("beforeend",'<p class="notice">Entre na conta para enviar um registro.</p>');
+  }
+}
+
+async function moderate(table,id,status){
+  const {error}=await supabaseClient.from(table).update({status}).eq("id",id);
+  if(error){toast("Não foi possível moderar: "+error.message);return;}
+  toast(status==="approved"?"Aprovado!":"Rejeitado.");await loadPending();if(table==="levels")await loadLevels();
+}
+async function loadPending(){
+  if(!isStaff())return;
+  const [lr,rr]=await Promise.all([
+    supabaseClient.from("levels").select("id,name,creator,gd_id,category,difficulty").eq("status","pending").order("created_at"),
+    supabaseClient.from("records").select("id,level_id,user_id,percent,video_url,levels(name),profiles(username)").eq("status","pending").order("created_at")
+  ]);
+  const lp=$("pendingLevels"),rp=$("pendingRecords");
+  if(lr.error)lp.innerHTML=`<div class="empty">Erro: ${esc(lr.error.message)}</div>`;
+  else if(!lr.data?.length)lp.innerHTML='<div class="empty">Nenhum nível pendente.</div>';
+  else lp.innerHTML=lr.data.map(x=>`<div class="panel" style="margin:0"><strong>${esc(x.name)}</strong><p>${esc(x.creator)} · ID ${esc(x.gd_id)} · ${x.category==="pdr"?"PDR Levels":"Dedicated Levels"} · ${esc(x.difficulty||"")}</p><div class="row"><button class="btn primary" data-table="levels" data-id="${x.id}" data-status="approved">Aprovar</button><button class="btn" data-table="levels" data-id="${x.id}" data-status="rejected">Rejeitar</button></div></div>`).join("");
+  if(rr.error)rp.innerHTML=`<div class="empty">Erro: ${esc(rr.error.message)}</div>`;
+  else if(!rr.data?.length)rp.innerHTML='<div class="empty">Nenhum registro pendente.</div>';
+  else rp.innerHTML=rr.data.map(x=>`<div class="panel" style="margin:0"><strong>${esc(x.percent)}% — ${esc(x.profiles?.username||"Jogador")}</strong><p>${esc(x.levels?.name||"Nível")} ${x.video_url?`· <a target="_blank" rel="noopener" href="${esc(x.video_url)}">Ver vídeo</a>`:""}</p><div class="row"><button class="btn primary" data-table="records" data-id="${x.id}" data-status="approved">Aprovar</button><button class="btn" data-table="records" data-id="${x.id}" data-status="rejected">Rejeitar</button></div></div>`).join("");
+  document.querySelectorAll("[data-table][data-status]").forEach(btn=>btn.addEventListener("click",()=>moderate(btn.dataset.table,Number(btn.dataset.id),btn.dataset.status)));
+}
+$("staffRefresh").addEventListener("click",loadPending);
+
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;render();$("listHeading").scrollIntoView({behavior:"smooth",block:"start"});}));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+  const target=b.dataset.go;
+  if(target==="dedicated"||target==="pdr"){category=target;render();$("listHeading").scrollIntoView({behavior:"smooth"});}
+  else if(target==="submit")$("submit").scrollIntoView({behavior:"smooth"});
+  else window.scrollTo({top:0,behavior:"smooth"});
+  $("navlinks").classList.remove("open");
+  document.querySelectorAll(".navlinks [data-go]").forEach(x=>x.classList.toggle("active",x===b));
+}));
+search.addEventListener("input",render);sort.addEventListener("change",render);
+$("navAuth").addEventListener("click",()=>{$("authPanel").scrollIntoView({behavior:"smooth"});$("navlinks").classList.remove("open");});
+$("closeModal").addEventListener("click",()=>$("modalBackdrop").classList.remove("show"));
+$("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")e.currentTarget.classList.remove("show");});
+$("mobileMenu").addEventListener("click",()=>$("navlinks").classList.toggle("open"));
+
+(async()=>{
+  if(SUPABASE_KEY.includes("COLE_SUA_CHAVE")){toast("Cole sua chave pública sb_publishable_ no código antes de usar.");}
+  await refreshProfile();
+  await loadLevels();
+  if(isStaff())await loadPending();
+})();
+</script>
+</body>
+</html>
