@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b090a">
+  <title>PDR List — Geometry Dash</title>
+  <style>
+    :root {
+      --bg:#0b090a; --panel:#151112; --panel2:#1d1719; --line:#342326;
+      --red:#e53946; --red2:#a91f2b; --text:#f5eeee; --muted:#a99a9d;
+      --green:#78d69a; --gold:#f2c66d;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1118 0%,var(--bg) 52%);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 32px));margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#0b090aeF;backdrop-filter:blur(14px);border-bottom:1px solid #2a1b1e}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.7px;font-size:19px}
+    .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#f04b55,#8c101b);display:grid;place-items:center;box-shadow:0 6px 24px #e5394638;font-weight:1000}
+    .navlinks{display:flex;gap:8px;align-items:center}
+    .navlinks button,.mobile-menu{border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:9px}
+    .navlinks button:hover,.navlinks button.active{color:white;background:#281619}
+    .navlinks .submit{background:var(--red);color:white;font-weight:750;margin-left:8px}
+    .mobile-menu{display:none;font-size:22px}
+    .hero{padding:66px 0 36px;text-align:center}
+    .eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #5b282e;color:#ff9299;background:#251114;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1.5px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red)}
+    h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:22px 0 14px;letter-spacing:-3px}
+    h1 span{color:var(--red)}
+    .hero p{color:var(--muted);max-width:590px;margin:0 auto;line-height:1.7}
+    .hero-actions{display:flex;justify-content:center;gap:12px;margin-top:25px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);border-radius:10px;padding:12px 17px;color:white;background:#1b1416;font-weight:750}
+    .btn.primary{background:var(--red);border-color:var(--red)}
+    .btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px auto 0;max-width:650px}
+    .stat{background:#171113;border:1px solid var(--line);border-radius:12px;padding:14px}
+    .stat strong{display:block;font-size:23px}.stat small{color:var(--muted);font-size:11px;letter-spacing:1px}
+    main{padding:18px 0 70px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:26px 0 17px}
+    .section-head h2{font-size:24px;margin:0 0 5px}.section-head p{color:var(--muted);font-size:13px;margin:0}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}
+    .tab{border:1px solid var(--line);background:#171113;color:var(--muted);padding:10px 14px;border-radius:9px;font-weight:750}
+    .tab.active{background:#39151a;border-color:#9d303b;color:white}
+    .tools{display:flex;gap:10px;margin:16px 0 18px}
+    .search{flex:1;min-width:0;background:#151112;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:white;outline:none}
+    .search:focus,input:focus,textarea:focus,select:focus{border-color:var(--red)}
+    .sort{background:#151112;border:1px solid var(--line);color:white;border-radius:10px;padding:0 12px}
+    .list{display:grid;gap:10px}
+    .level{display:grid;grid-template-columns:58px 1fr auto;gap:15px;align-items:center;padding:14px;background:linear-gradient(100deg,#1b1416,#120f10);border:1px solid var(--line);border-radius:13px;transition:.18s}
+    .level:hover{border-color:#84303a;transform:translateY(-2px)}
+    .rank{width:46px;height:46px;border-radius:12px;background:#30151a;color:#ff7d86;display:grid;place-items:center;font-size:18px;font-weight:900}
+    .level h3{margin:0 0 5px;font-size:16px}.meta{color:var(--muted);font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .tag{font-size:10px;font-weight:850;letter-spacing:.7px;padding:6px 9px;border-radius:7px;background:#35171c;color:#ff9ba2;white-space:nowrap}
+    .level-right{text-align:right}.level-right strong{display:block;font-size:13px}.level-right small{color:var(--muted);font-size:11px}
+    .empty{padding:35px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+    .panel{background:#151112;border:1px solid var(--line);border-radius:15px;padding:22px;margin-top:34px}
+    .panel h2{margin:0 0 7px}.panel p{color:var(--muted);font-size:13px;line-height:1.6}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    label{display:grid;gap:7px;color:#d8cacc;font-size:12px;font-weight:750}
+    label.full{grid-column:1/-1}
+    input,textarea,select{width:100%;background:#0d0a0b;border:1px solid var(--line);border-radius:9px;padding:11px 12px;color:white;outline:none}
+    textarea{min-height:85px;resize:vertical}
+    .notice{font-size:11px!important;color:#d4a8ad!important}
+    footer{border-top:1px solid #2a1b1e;padding:25px 0;color:var(--muted);font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .modal-backdrop{position:fixed;inset:0;background:#000b;z-index:30;display:none;place-items:center;padding:18px}
+    .modal-backdrop.show{display:grid}
+    .modal{width:min(520px,100%);background:#171113;border:1px solid #633039;border-radius:16px;padding:23px;box-shadow:0 20px 80px #0009}
+    .modal-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+    .modal h2{margin:0}.close{background:none;border:0;color:var(--muted);font-size:25px}
+    .modal p{color:var(--muted);line-height:1.6;font-size:13px}
+    .modal-details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .detail{background:#0e0b0c;border:1px solid var(--line);padding:12px;border-radius:9px}.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}.detail strong{font-size:13px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#241619;border:1px solid #84303a;padding:12px 17px;border-radius:10px;transition:.25s;z-index:50;font-size:13px}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:680px){
+      .nav{height:64px}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:12px 16px 16px;background:#0e0b0c;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch}
+      .navlinks.open{display:flex}.navlinks button{text-align:left}.navlinks .submit{margin:0}.mobile-menu{display:block}
+      .hero{padding:49px 0 26px}.stats{gap:7px}.stat{padding:11px 5px}.stat strong{font-size:19px}.stat small{font-size:9px}
+      .section-head{align-items:start;flex-direction:column}.tools{flex-direction:column}.sort{padding:11px}
+      .level{grid-template-columns:44px 1fr;gap:11px;padding:12px}.rank{width:40px;height:40px}.level-right{grid-column:2;text-align:left;display:flex;gap:8px;align-items:center}.tag{grid-column:2;justify-self:start}
+      .form-grid{grid-template-columns:1fr}label.full{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="PDR List home"><span class="logo">P</span><span>PDR <span style="color:#ef5963">LIST</span></span></a>
+    <nav class="navlinks" id="navlinks">
+      <button class="active" data-go="home">Home</button>
+      <button data-go="dedicated">Dedicated Levels</button>
+      <button data-go="pdr">PDR Levels</button>
+      <button data-go="submit">Submit</button>
+      <button class="submit" data-go="submit">Submit a Level +</button>
+    </nav>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<section class="hero wrap" id="home">
+  <div class="eyebrow"><span class="dot"></span> GEOMETRY DASH COMMUNITY LIST</div>
+  <h1>PDR <span>LIST</span></h1>
+  <p>A community-made collection celebrating levels dedicated to PDR and levels connected to PDR. Explore the rankings and discover the creators.</p>
+  <div class="hero-actions">
+    <button class="btn primary" data-go="dedicated">Explore Dedicated Levels</button>
+    <button class="btn" data-go="pdr">Explore PDR Levels</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="statLevels">6</strong><small>LISTED LEVELS</small></div>
+    <div class="stat"><strong>2</strong><small>CATEGORIES</small></div>
+    <div class="stat"><strong id="statCreators">6</strong><small>CREATORS</small></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="section-head" id="listHeading">
+    <div><h2 id="listTitle">Dedicated Levels</h2><p id="listSubtitle">Levels made by the community dedicated to PDR.</p></div>
+    <div class="tabs">
+      <button class="tab active" data-category="dedicated">Dedicated Levels</button>
+      <button class="tab" data-category="pdr">PDR Levels</button>
+    </div>
+  </div>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="Search levels, creators or verifiers...">
+    <select class="sort" id="sort" aria-label="Sort levels">
+      <option value="rank">Sort: Ranking</option>
+      <option value="name">Sort: Name</option>
+      <option value="creator">Sort: Creator</option>
+    </select>
+  </div>
+  <div class="list" id="levelList"></div>
+
+  <section class="panel" id="submit">
+    <h2>Submit a Level</h2>
+    <p>Send a level for review. This first version is a front-end demo: submissions are not sent to a server yet.</p>
+    <form id="submitForm" class="form-grid">
+      <label>Level name<input name="level" required maxlength="60" placeholder="Level name"></label>
+      <label>Creator<input name="creator" required maxlength="40" placeholder="Creator name"></label>
+      <label>Category<select name="category"><option value="dedicated">Dedicated Levels</option><option value="pdr">PDR Levels</option></select></label>
+      <label>Geometry Dash ID<input name="id" inputmode="numeric" placeholder="Level ID"></label>
+      <label>Verifier<input name="verifier" maxlength="40" placeholder="Verifier name"></label>
+      <label>Video URL<input name="video" type="url" placeholder="https://youtube.com/..."></label>
+      <label class="full">Why should this level be included?<textarea name="reason" maxlength="400" placeholder="Tell us about the level..."></textarea></label>
+      <div class="full"><button class="btn primary" type="submit">Send for review</button></div>
+    </form>
+    <p class="notice">Demo notice: the form currently displays a confirmation on this device only. A database and moderation system will be added in a later version.</p>
+  </section>
+</main>
+
+<footer><div class="wrap footer-inner"><span><strong style="color:#fff">PDR LIST</strong> · Unofficial Geometry Dash community project.</span><span>Not affiliated with RobTop Games.</span></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-top"><h2 id="modalTitle">Level details</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <p id="modalDescription"></p>
+    <div class="modal-details" id="modalDetails"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const levels = [
+    {id:1,name:"Crimson Tribute",creator:"Nova",verifier:"Nova",rank:1,category:"dedicated",difficulty:"Extreme Demon",description:"A community tribute level dedicated to PDR.",gdid:"00000001"},
+    {id:2,name:"Red Signal",creator:"Kairo",verifier:"Kairo",rank:2,category:"dedicated",difficulty:"Extreme Demon",description:"A fast-paced tribute with a red visual theme.",gdid:"00000002"},
+    {id:3,name:"For PDR",creator:"Aster",verifier:"Aster",rank:3,category:"dedicated",difficulty:"Insane Demon",description:"A level made by a creator from the community for PDR.",gdid:"00000003"},
+    {id:4,name:"PDR Challenge",creator:"PDR",verifier:"PDR",rank:1,category:"pdr",difficulty:"Extreme Demon",description:"A sample entry in the PDR Levels category.",gdid:"00000004"},
+    {id:5,name:"PDR's Journey",creator:"PDR",verifier:"TBD",rank:2,category:"pdr",difficulty:"Hard Demon",description:"A second example entry related to PDR.",gdid:"00000005"},
+    {id:6,name:"Project P",creator:"PDR",verifier:"TBD",rank:3,category:"pdr",difficulty:"Insane Demon",description:"A third sample entry in the PDR Levels category.",gdid:"00000006"}
+  ];
+  let category = "dedicated";
+  const list = document.getElementById("levelList");
+  const title = document.getElementById("listTitle");
+  const subtitle = document.getElementById("listSubtitle");
+  const search = document.getElementById("search");
+  const sort = document.getElementById("sort");
+
+  function render(){
+    title.textContent = category === "dedicated" ? "Dedicated Levels" : "PDR Levels";
+    subtitle.textContent = category === "dedicated"
+      ? "Levels made by the community dedicated to PDR."
+      : "The PDR Levels category.";
+    document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("active",b.dataset.category===category));
+    let items = levels.filter(x=>x.category===category);
+    const q = search.value.trim().toLowerCase();
+    items = items.filter(x=>[x.name,x.creator,x.verifier,x.difficulty].join(" ").toLowerCase().includes(q));
+    if(sort.value==="name") items.sort((a,b)=>a.name.localeCompare(b.name));
+    else if(sort.value==="creator") items.sort((a,b)=>a.creator.localeCompare(b.creator));
+    else items.sort((a,b)=>a.rank-b.rank);
+    list.innerHTML = "";
+    if(!items.length){list.innerHTML='<div class="empty">No levels found. Try another search.</div>';return;}
+    items.forEach(level=>{
+      const card=document.createElement("button");
+      card.className="level";card.type="button";card.style.textAlign="left";card.style.color="inherit";
+      card.innerHTML=`<div class="rank">#${level.rank}</div><div><h3></h3><div class="meta"><span>Creator: ${escapeHTML(level.creator)}</span><span>Verifier: ${escapeHTML(level.verifier)}</span></div></div><div class="level-right"><strong>${escapeHTML(level.difficulty)}</strong><small>View details ↗</small></div>`;
+      card.querySelector("h3").textContent=level.name;
+      card.addEventListener("click",()=>openLevel(level));
+      list.appendChild(card);
+    });
+  }
+  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function openLevel(level){
+    document.getElementById("modalTitle").textContent=level.name;
+    document.getElementById("modalDescription").textContent=level.description;
+    document.getElementById("modalDetails").innerHTML="";
+    [["Position","#"+level.rank],["Category",level.category==="dedicated"?"Dedicated Level":"PDR Level"],["Creator",level.creator],["Verifier",level.verifier],["Difficulty",level.difficulty],["Level ID",level.gdid]].forEach(([k,v])=>{
+      const d=document.createElement("div");d.className="detail";d.innerHTML=`<small>${k}</small><strong>${escapeHTML(v)}</strong>`;document.getElementById("modalDetails").appendChild(d);
+    });
+    document.getElementById("modalBackdrop").classList.add("show");
+  }
+  function showToast(message){const t=document.getElementById("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2800);}
+  document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{category=b.dataset.category;render();document.getElementById("listHeading").scrollIntoView({behavior:"smooth",block:"start"});}));
+  document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{
+    const target=b.dataset.go;
+    if(target==="dedicated"||target==="pdr"){category=target;render();document.getElementById("listHeading").scrollIntoView({behavior:"smooth"});}
+    else if(target==="submit")document.getElementById("submit").scrollIntoView({behavior:"smooth"});
+    else window.scrollTo({top:0,behavior:"smooth"});
+    document.getElementById("navlinks").classList.remove("open");
+    document.querySelectorAll(".navlinks [data-go]").forEach(x=>x.classList.toggle("active",x===b));
+  }));
+  search.addEventListener("input",render);sort.addEventListener("change",render);
+  document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("modalBackdrop").classList.remove("show"));
+  document.getElementById("modalBackdrop").addEventListener("click",e=>{if(e.target.id==="modalBackdrop")e.currentTarget.classList.remove("show");});
+  document.getElementById("mobileMenu").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+  document.getElementById("submitForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const data=new FormData(e.currentTarget);
+    showToast("Demo submission received on this device. Backend coming later!");
+    e.currentTarget.reset();
+  });
+  document.getElementById("statLevels").textContent=levels.length;
+  document.getElementById("statCreators").textContent=new Set(levels.map(x=>x.creator)).size;
+  render();
+</script>
+</body>
+</html>
