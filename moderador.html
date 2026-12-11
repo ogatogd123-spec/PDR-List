@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDR MOD</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{color-scheme:dark;--bg:#100b0e;--panel:#1d1218;--panel2:#28151e;--red:#a7193f;--red2:#e12d5c;--text:#f7edf1;--muted:#bbaab1;--line:#482333;--green:#1d9b68}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#351421 0,#100b0e 55%);color:var(--text);font:15px system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:22px 16px;border-bottom:1px solid var(--line);background:#130c10eF;position:sticky;top:0;z-index:2}
+.wrap{max-width:900px;margin:auto}h1{margin:0;font-size:25px;letter-spacing:2px}header p{margin:4px 0 0;color:var(--muted)}
+main{max-width:900px;margin:24px auto;padding:0 14px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px;box-shadow:0 12px 35px #0004}
+h2{font-size:18px;margin:0 0 14px}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input{width:100%;background:#100b0e;border:1px solid #593044;color:white;border-radius:10px;padding:12px;font-size:15px}
+button{border:0;border-radius:10px;padding:11px 15px;color:white;background:var(--red);font-weight:700;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#45303a}.approve{background:var(--green)}.reject{background:#783047}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.level{border:1px solid var(--line);background:#170e13;border-radius:12px;padding:14px;margin:12px 0}
+.level h3{margin:0 0 6px;font-size:17px}.meta{color:var(--muted);font-size:13px;line-height:1.6}.position{display:flex;gap:8px;align-items:end;margin-top:10px}.position label{flex:1;margin:0}.position input{max-width:120px}
+#message{margin:12px 0;color:#ffd4df;white-space:pre-wrap}.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.tag{font-size:11px;color:#ffd5e0;border:1px solid #79334e;padding:4px 8px;border-radius:20px}
+small{color:var(--muted)}.empty{color:var(--muted);padding:12px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="topline"><div><h1>PDR MOD</h1><p>Painel de moderação da PDR List</p></div><span class="tag">ÁREA DA EQUIPE</span></div></div></header>
+<main>
+<section class="panel" id="loginPanel">
+<h2>Entrar na moderação</h2>
+<p class="meta">Entre com o e-mail e a senha da sua conta da PDR List.</p>
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com">
+<label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" placeholder="Sua senha">
+<div class="actions"><button id="loginBtn">Entrar</button></div>
+<div id="loginMessage" role="status"></div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="topline"><div><h2>Bem-vindo à moderação</h2><small id="who"></small></div><button class="secondary" id="logoutBtn">Sair</button></div>
+<div id="message" role="status"></div>
+</div>
+<div class="panel"><div class="topline"><h2>Envios pendentes</h2><button class="secondary" id="refreshBtn">Atualizar</button></div><div id="pendingList" class="empty">Carregando...</div></div>
+<div class="panel"><h2>Níveis aprovados — alterar posição</h2><div id="approvedList" class="empty">Carregando...</div></div>
+</section>
+</main>
+<script>
+(() => {
+  const SUPABASE_URL = "https://bdznsohhhwexjcjvshnp.supabase.co";
+  const SUPABASE_KEY = "COLE_AQUI_SUA_CHAVE_PUBLICA_sb_publishable";
+  const $ = (id) => document.getElementById(id);
+  const loginPanel = $("loginPanel"), dashboard = $("dashboard");
+  const loginMessage = $("loginMessage"), message = $("message");
+  let supabase = null, currentUser = null;
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  }
+  function say(text, isLogin=false) {
+    (isLogin ? loginMessage : message).textContent = text;
+  }
+  function initClient() {
+    if (!window.supabase) throw new Error("Não foi possível carregar o Supabase. Verifique sua conexão.");
+    if (SUPABASE_KEY.includes("COLE_AQUI")) throw new Error("Falta colocar a chave pública sb_publishable no arquivo.");
+    if (!supabase) supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    return supabase;
+  }
+  async function verifyStaff(user) {
+    const {data, error} = await supabase.from("profiles").select("username,role").eq("id", user.id).single();
+    if (error) throw new Error("Não consegui verificar seu cargo em profiles: " + error.message);
+    if (!["owner","admin","moderator"].includes(data.role)) throw new Error("Sua conta não tem permissão de moderador. Cargo atual: " + (data.role || "member"));
+    $("who").textContent = (data.username || user.email) + " • " + data.role;
+    currentUser = user;
+    loginPanel.classList.add("hidden"); dashboard.classList.remove("hidden");
+    await loadLevels();
+  }
+  async function signIn() {
+    say("", true);
+    try {
+      initClient();
+      const email = $("email").value.trim(), password = $("password").value;
+      if (!email || !password) throw new Error("Preencha o e-mail e a senha.");
+      $("loginBtn").disabled = true;
+      const {data,error} = await supabase.auth.signInWithPassword({email,password});
+      if (error) throw error;
+      await verifyStaff(data.user);
+    } catch(e) { say(e.message || String(e), true); }
+    finally { $("loginBtn").disabled = false; }
+  }
+  async function loadLevels() {
+    say("Atualizando níveis...");
+    $("pendingList").textContent = "Carregando...";
+    $("approvedList").textContent = "Carregando...";
+    const [pending, approved] = await Promise.all([
+      supabase.from("levels").select("id,gd_id,name,creator,verifier,difficulty,position,status,category,created_at").eq("status","pending").order("created_at",{ascending:true}),
+      supabase.from("levels").select("id,gd_id,name,creator,verifier,difficulty,position,status,category").eq("status","approved").order("position",{ascending:true})
+    ]);
+    if (pending.error || approved.error) {
+      const err = pending.error || approved.error;
+      say("Erro ao carregar: " + err.message);
+      $("pendingList").textContent = "Não foi possível carregar os envios.";
+      $("approvedList").textContent = "Não foi possível carregar os níveis.";
+      return;
+    }
+    renderPending(pending.data || []);
+    renderApproved(approved.data || []);
+    say("Lista atualizada.");
+  }
+  function levelInfo(l) {
+    return `GD ID: ${esc(l.gd_id)} · Criador: ${esc(l.creator)} · Verificador: ${esc(l.verifier)}<br>Dificuldade: ${esc(l.difficulty)} · Categoria: ${esc(l.category)} · Posição: ${esc(l.position ?? "—")}`;
+  }
+  function renderPending(rows) {
+    const host = $("pendingList");
+    if (!rows.length) { host.innerHTML = '<div class="empty">Nenhum envio pendente. Resenha em dia! ✌️</div>'; return; }
+    host.innerHTML = rows.map(l => `<article class="level" data-id="${esc(l.id)}">
+      <h3>${esc(l.name)}</h3><div class="meta">${levelInfo(l)}</div>
+      <div class="position"><label>Posição ao aprovar<input class="new-position" type="number" min="1" step="1" placeholder="Opcional"></label></div>
+      <div class="actions"><button class="approve" data-action="approve">Aprovar</button><button class="reject" data-action="reject">Rejeitar</button></div>
+    </article>`).join("");
+  }
+  function renderApproved(rows) {
+    const host = $("approvedList");
+    if (!rows.length) { host.innerHTML = '<div class="empty">Ainda não há níveis aprovados.</div>'; return; }
+    host.innerHTML = rows.map(l => `<article class="level" data-id="${esc(l.id)}">
+      <h3>${esc(l.position ? "#"+l.position+" — " : "")}${esc(l.name)}</h3><div class="meta">${levelInfo(l)}</div>
+      <div class="position"><label>Nova posição<input class="new-position" type="number" min="1" step="1" value="${esc(l.position ?? "")}" placeholder="Ex.: 8"></label><button data-action="move">Salvar posição</button></div>
+    </article>`).join("");
+  }
+  async function updateLevel(id, changes, successText) {
+    say("Salvando...");
+    const {error} = await supabase.from("levels").update(changes).eq("id",id);
+    if (error) { say("Não foi possível salvar: " + error.message); return; }
+    say(successText);
+    await loadLevels();
+  }
+  document.addEventListener("click", async (event) => {
+    const btn = event.target.closest("button[data-action]");
+    if (!btn) return;
+    const card = btn.closest(".level"), id = card?.dataset.id, action = btn.dataset.action;
+    if (!id) return;
+    btn.disabled = true;
+    try {
+      if (action === "approve") {
+        const raw = card.querySelector(".new-position").value.trim();
+        const changes = {status:"approved"};
+        if (raw) {
+          const n = Number(raw);
+          if (!Number.isInteger(n) || n < 1) throw new Error("A posição precisa ser um número inteiro maior que zero.");
+          changes.position = n;
+        }
+        await updateLevel(id, changes, "Nível aprovado!");
+      } else if (action === "reject") {
+        if (!confirm("Rejeitar este envio?")) return;
+        await updateLevel(id, {status:"rejected"}, "Envio rejeitado.");
+      } else if (action === "move") {
+        const n = Number(card.querySelector(".new-position").value);
+        if (!Number.isInteger(n) || n < 1) throw new Error("Digite uma posição inteira maior que zero.");
+        await updateLevel(id, {position:n}, "Posição alterada!");
+      }
+    } catch(e) { say(e.message || String(e)); }
+    finally { btn.disabled = false; }
+  });
+  $("loginBtn").addEventListener("click", signIn);
+  $("password").addEventListener("keydown", e => { if(e.key==="Enter") signIn(); });
+  $("refreshBtn").addEventListener("click", loadLevels);
+  $("logoutBtn").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    currentUser = null; dashboard.classList.add("hidden"); loginPanel.classList.remove("hidden");
+    say("Você saiu da moderação.", true);
+  });
+  (async () => {
+    try {
+      initClient();
+      const {data} = await supabase.auth.getSession();
+      if (data.session?.user) await verifyStaff(data.session.user);
+    } catch(e) { say(e.message || String(e), true); }
+  })();
+})();
+</script>
+</body>
+</html>
