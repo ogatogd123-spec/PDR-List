@@ -3,303 +3,230 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11131d">
 <title>PDR List</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
-  color-scheme:dark;--bg:#11131d;--panel:#252a3b;--panel2:#1b1f2d;
-  --red:#b51f35;--red2:#ed4059;--muted:#aeb4c4;--line:#3b4052;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#f5f6fb;font:15px Arial,Helvetica,sans-serif;min-height:100vh}
-.top{background:#202536;border-bottom:1px solid #34394b;position:sticky;top:0;z-index:5}
-.brand{max-width:1050px;margin:auto;padding:17px 18px 12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand h1{font-size:24px;letter-spacing:2px;margin:0;color:#ff526b}
-.brand small{color:#c0c5d2;display:block;margin-top:4px;font-size:11px;letter-spacing:1px}
-.toplinks{max-width:1050px;margin:auto;display:flex;gap:0;overflow:auto;border-top:1px solid #303648}
-.toplinks button{flex:1;min-width:max-content;border:0;border-radius:0;background:transparent;color:#d7dbea;padding:13px 18px;font-weight:bold}
-.toplinks button.active{background:#30364a;color:white;border-bottom:3px solid var(--red2)}
-main{max-width:1050px;margin:22px auto;padding:0 14px}
-.panel{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:16px}
-h2{font-size:19px;margin:0 0 13px;color:#ff7184}
-h3{margin:0 0 6px;font-size:17px}
-button,.tab{border:0;border-radius:8px;background:var(--red);color:white;padding:11px 15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-button.secondary{background:#394052}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:7px;border:1px solid #555d73;background:#151925;color:white}
-label{font-size:13px;color:#d7dbea}
-form{margin:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-small,.muted{color:var(--muted)}
-.message{padding:10px;border-radius:8px;background:#183a2a;color:#d8ffdf;margin-top:10px;white-space:pre-wrap}
-.hidden{display:none!important}
-.account-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0}
-.toolbar input{margin:0;flex:1;min-width:180px}
-.list-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:13px}
-.level-list{display:grid;gap:12px}
-.level-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid #343b50;padding:12px;border-radius:9px;min-height:132px}
-.thumb{width:100%;height:112px;object-fit:cover;border-radius:5px;background:linear-gradient(135deg,#51202e,#171b29 65%,#34405b);display:flex;align-items:center;justify-content:center;color:#ffb5c0;font-weight:bold;letter-spacing:2px}
-.level-info{min-width:0}
-.level-title{font-size:19px;font-weight:800;line-height:1.25;margin-bottom:7px;overflow-wrap:anywhere}
-.level-meta{font-size:13px;color:#c4c9d6;line-height:1.6}
-.level-sub{font-size:11px;color:#aeb5c6;margin-top:5px}
-.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#512431;color:#ffc5cf;font-size:11px;margin:5px 5px 0 0}
-.empty{padding:24px 12px;text-align:center;color:var(--muted);background:var(--panel);border-radius:8px}
-.footer{text-align:center;color:#82899b;padding:22px;font-size:12px}
-@media(max-width:620px){
-  .brand{padding:14px}.brand h1{font-size:21px}
-  main{margin:14px auto;padding:0 10px}
-  .panel{padding:14px}
-  .level-card{grid-template-columns:118px minmax(0,1fr);gap:11px;padding:9px;min-height:100px}
-  .thumb{height:86px;font-size:12px}
-  .level-title{font-size:15px}
-  .level-meta{font-size:11px}
-  .row{grid-template-columns:1fr}
-}
+:root{color-scheme:dark;--bg:#10090b;--panel:#1d1115;--red:#b51f35;--muted:#bdaeb2;--line:#3a2028}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#210b12,#0d090b 55%);color:#fff;font:16px Arial,sans-serif;min-height:100vh}
+header{padding:28px 16px;text-align:center;border-bottom:1px solid var(--line);background:#160b0f}
+h1{margin:0;color:#ff526b;letter-spacing:3px;font-size:32px}header p{color:var(--muted);margin:8px 0 0}
+main{max-width:980px;margin:22px auto;padding:0 14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 8px 25px #0005}
+h2{font-size:20px;margin:0 0 14px;color:#ff7184}h3{margin:0 0 6px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.tab{border:0;border-radius:9px;background:var(--red);color:white;padding:11px 15px;font-weight:bold;cursor:pointer}
+button.secondary,.tab.secondary{background:#39232a}.tab.active{outline:2px solid #ff8797}button:disabled{opacity:.55;cursor:wait}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border-radius:8px;border:1px solid #58313c;background:#100b0d;color:white}
+label{font-size:14px;color:#e7cbd1}form{margin:0}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+small,.muted{color:var(--muted)}.message{padding:10px;border-radius:8px;background:#321820;color:#ffd5dc;margin-top:10px;white-space:pre-wrap}
+.level{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.level:last-child{border:0}
+.thumb{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#100b0d;border:1px solid #58313c;flex-shrink:0}
+.level-info{min-width:0;flex:1}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#49202b;color:#ffc2cd;font-size:12px;margin-top:5px}
+.hidden{display:none!important}.right{float:right;color:#ff9cab;font-size:13px}.thumb-actions{margin-top:9px;display:flex;gap:8px;flex-wrap:wrap}
+.file-label{display:inline-block;background:#39232a;color:#fff;padding:10px 13px;border-radius:8px;font-weight:bold;cursor:pointer;margin:4px 0 12px}
+.file-name{font-size:13px;color:var(--muted);margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin-top:-6px;margin-bottom:12px}
+@media(max-width:600px){.row{grid-template-columns:1fr}h1{font-size:27px}.level{align-items:flex-start}.thumb{width:112px}.level-info h3{font-size:16px}}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="brand">
-    <div><h1>PDR LIST</h1><small>THE PDR COMMUNITY LEVEL RANKING</small></div>
-    <a href="moderador.html" style="color:#f5aab5;font-size:12px;font-weight:bold;text-decoration:none">PDR MOD ↗</a>
-  </div>
-  <nav class="toplinks">
-    <button id="dedicatedTab" class="active" type="button">Dedicated Levels</button>
-    <button id="pdrTab" type="button">PDR Levels</button>
-    <button id="accountTab" type="button">Conta / Enviar nível</button>
-  </nav>
-</div>
-
+<header><h1>PDR LIST</h1><p>Uma lista da comunidade Geometry Dash</p></header>
 <main>
-  <section class="panel" id="accountPanel">
-    <div class="list-head"><h2>Conta</h2><div id="accountBar" class="hidden account-line"><span id="accountName" class="muted"></span><button class="secondary" id="logoutButton" type="button">Sair</button></div></div>
-    <div id="authForms">
-      <div class="toolbar">
-        <button class="tab" id="showLogin" type="button">Entrar</button>
-        <button class="tab secondary" id="showSignup" type="button">Criar conta</button>
-      </div>
-      <form id="loginForm">
-        <label for="loginIdentifier">Usuário ou e-mail</label>
-        <input id="loginIdentifier" autocomplete="username" required>
-        <label for="loginPassword">Senha</label>
-        <input id="loginPassword" type="password" autocomplete="current-password" required>
-        <button type="submit">Entrar</button>
-      </form>
-      <form id="signupForm" class="hidden">
-        <label for="signupUsername">Nome de usuário</label>
-        <input id="signupUsername" minlength="3" maxlength="24" autocomplete="username" required>
-        <label for="signupEmail">E-mail</label>
-        <input id="signupEmail" type="email" autocomplete="email" required>
-        <label for="signupPassword">Senha (mínimo 6 caracteres)</label>
-        <input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required>
-        <button type="submit">Criar conta</button>
-      </form>
+<section class="panel">
+  <h2>Conta</h2>
+  <div class="tabs">
+    <button class="tab active" id="showLogin" type="button">Entrar</button>
+    <button class="tab secondary" id="showSignup" type="button">Criar conta</button>
+  </div>
+  <form id="loginForm">
+    <label for="loginIdentifier">Usuário ou e-mail</label><input id="loginIdentifier" autocomplete="username" required>
+    <label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+  </form>
+  <form id="signupForm" class="hidden">
+    <label for="signupUsername">Nome de usuário</label><input id="signupUsername" minlength="3" maxlength="24" autocomplete="username" required>
+    <label for="signupEmail">E-mail</label><input id="signupEmail" type="email" autocomplete="email" required>
+    <label for="signupPassword">Senha (mínimo 6 caracteres)</label><input id="signupPassword" type="password" minlength="6" autocomplete="new-password" required>
+    <button type="submit">Criar conta</button>
+  </form>
+  <div id="authMessage" class="message hidden" role="status"></div>
+  <div id="accountBar" class="hidden" style="margin-top:12px"><span id="accountName"></span> <button class="secondary" id="logoutButton" type="button">Sair</button></div>
+</section>
+<section class="panel">
+  <h2>Listas</h2>
+  <div class="tabs">
+    <button id="dedicatedTab" type="button">Dedicados ao PDR</button>
+    <button id="pdrTab" class="secondary" type="button">Níveis do PDR</button>
+  </div>
+  <div id="levelsMessage" class="muted">Carregando níveis...</div>
+  <div id="levelsList"></div>
+  <button id="refreshButton" class="secondary" type="button">Atualizar lista</button>
+</section>
+<section class="panel">
+  <h2>Enviar nível</h2>
+  <p class="muted">Entre na sua conta para enviar um nível. Os envios ficam pendentes até a moderação.</p>
+  <form id="levelForm">
+    <label for="levelName">Nome do nível</label><input id="levelName" required>
+    <div class="row">
+      <div><label for="levelId">ID do Geometry Dash</label><input id="levelId" inputmode="numeric" required></div>
+      <div><label for="levelCreator">Criador</label><input id="levelCreator" required></div>
     </div>
-    <div id="authMessage" class="message hidden" role="status"></div>
-  </section>
-
-  <section id="rankingPanel">
-    <div class="list-head">
-      <div><h2 id="listTitle">Dedicated Levels</h2><div class="muted" id="listSubtitle">Níveis dedicados ao PDR</div></div>
-      <button class="secondary" id="refreshButton" type="button">Atualizar</button>
-    </div>
-    <div class="toolbar">
-      <input id="searchLevels" type="search" placeholder="Pesquisar nível ou criador...">
-    </div>
-    <div id="levelsMessage" class="muted">Carregando níveis...</div>
-    <div id="levelsList" class="level-list"></div>
-  </section>
-
-  <section class="panel" id="submitPanel">
-    <h2>Enviar nível</h2>
-    <p class="muted">Entre na sua conta para enviar um nível. O envio ficará pendente até a aprovação da equipe.</p>
-    <form id="levelForm">
-      <label for="levelName">Nome do nível</label><input id="levelName" required>
-      <div class="row">
-        <div><label for="levelId">ID do Geometry Dash</label><input id="levelId" inputmode="numeric" required></div>
-        <div><label for="levelCreator">Criador</label><input id="levelCreator" required></div>
+    <div class="row">
+      <div><label for="levelVerifier">Verificador (opcional)</label><input id="levelVerifier"></div>
+      <div><label for="levelDifficulty">Dificuldade</label>
+        <select id="levelDifficulty"><option>Easy Demon</option><option>Medium Demon</option><option>Hard Demon</option><option>Insane Demon</option><option>Extreme Demon</option><option>Não demon</option></select>
       </div>
-      <div class="row">
-        <div><label for="levelVerifier">Verificador (opcional)</label><input id="levelVerifier"></div>
-        <div><label for="levelDifficulty">Dificuldade</label>
-          <select id="levelDifficulty"><option>Easy Demon</option><option>Medium Demon</option><option>Hard Demon</option><option>Insane Demon</option><option>Extreme Demon</option><option>Não demon</option></select>
-        </div>
-      </div>
-      <label for="levelThumbnail">Link da thumbnail (opcional)</label>
-      <input id="levelThumbnail" type="url" placeholder="https://...">
-      <label for="levelCategory">Categoria</label>
-      <select id="levelCategory"><option value="dedicated">Dedicated Levels — dedicado ao PDR</option><option value="pdr">PDR Levels — nível do PDR</option></select>
-      <button type="submit">Enviar para análise</button>
-    </form>
-    <div id="submitMessage" class="message hidden" role="status"></div>
-  </section>
+    </div>
+    <label for="levelCategory">Categoria</label>
+    <select id="levelCategory"><option value="dedicated">Dedicado ao PDR</option><option value="pdr">Nível do PDR</option></select>
+    <label>Thumbnail (opcional)</label>
+    <label class="file-label" for="newLevelImage">🖼️ Escolher da galeria</label>
+    <input id="newLevelImage" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+    <div id="newImageName" class="file-name">Nenhuma imagem selecionada.</div>
+    <div class="hint">PNG, JPG ou WEBP · até 5 MB. Você também poderá trocar a imagem depois.</div>
+    <button type="submit">Enviar para análise</button>
+  </form>
+  <div id="submitMessage" class="message hidden" role="status"></div>
+</section>
 </main>
-<div class="footer">PDR LIST · Ranking comunitário de Geometry Dash</div>
-
 <script>
 (() => {
   const SUPABASE_URL = "https://bdznsohhhwexjcjvshnp.supabase.co";
-  // Chave pública sb_publishable do projeto. Nunca coloque sb_secret ou service_role no navegador.
-  const SUPABASE_KEY = "sb_publishable_nT5mbWeWAm6D9gJnKwvm8Q_PUlVLDQq";
+  // Substitua pelo valor sb_publishable_ já usado no seu site. Nunca use sb_secret ou service_role.
+  const SUPABASE_KEY = "COLE_AQUI_SUA_CHAVE_PUBLICA_sb_publishable";
+  const BUCKET = "level-thumbnails";
   const $ = id => document.getElementById(id);
-  let db = null, category = "dedicated", currentUser = null, allLevels = [];
-
-  function message(id,text,error=false){
-    const el=$(id);el.textContent=text;el.classList.remove("hidden");
+  let db = null, category = "dedicated", currentUser = null, staff = false;
+  function message(id, text, error=false) {
+    const el=$(id); el.textContent=text; el.classList.remove("hidden");
     el.style.background=error?"#4b1822":"#183a2a";
   }
   function hide(id){$(id).classList.add("hidden")}
   function ready(){
-    if(!window.supabase)throw new Error("Não foi possível carregar o Supabase. Verifique sua internet e atualize a página.");
-    if(SUPABASE_KEY.startsWith("COLE_AQUI"))throw new Error("Falta configurar a chave pública no index.html.");
-    if(!db)db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    if (!window.supabase) throw new Error("Não foi possível carregar a biblioteca do Supabase. Verifique sua internet e atualize a página.");
+    if (SUPABASE_KEY.startsWith("COLE_AQUI")) throw new Error("Abra o index.html e substitua o texto COLE_AQUI_SUA_CHAVE_PUBLICA pela sua chave sb_publishable_ atual.");
+    if (!db) db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
     return db;
   }
   function showForm(which){
     const login=which==="login";
-    $("loginForm").classList.toggle("hidden",!login);
-    $("signupForm").classList.toggle("hidden",login);
-    $("showLogin").classList.toggle("secondary",!login);
-    $("showSignup").classList.toggle("secondary",login);
+    $("loginForm").classList.toggle("hidden",!login); $("signupForm").classList.toggle("hidden",login);
+    $("showLogin").classList.toggle("active",login); $("showLogin").classList.toggle("secondary",!login);
+    $("showSignup").classList.toggle("active",!login); $("showSignup").classList.toggle("secondary",login);
     hide("authMessage");
   }
   $("showLogin").addEventListener("click",()=>showForm("login"));
   $("showSignup").addEventListener("click",()=>showForm("signup"));
-
   $("signupForm").addEventListener("submit",async e=>{
-    e.preventDefault();const btn=e.submitter;btn.disabled=true;
+    e.preventDefault(); const btn=e.submitter; btn.disabled=true;
     try{
-      const client=ready(),username=$("signupUsername").value.trim(),email=$("signupEmail").value.trim(),password=$("signupPassword").value;
+      const client=ready(), username=$("signupUsername").value.trim(), email=$("signupEmail").value.trim(), password=$("signupPassword").value;
       const {data,error}=await client.auth.signUp({email,password,options:{data:{username}}});
-      if(error)throw error;
+      if(error) throw error;
       message("authMessage",data.session?"Conta criada e conectada!":"Cadastro enviado. Confira seu e-mail para confirmar a conta.");
-      if(data.session)await loadSession();
+      if(data.session) await loadSession();
     }catch(err){message("authMessage",err.message||String(err),true)}
     finally{btn.disabled=false}
   });
-
   $("loginForm").addEventListener("submit",async e=>{
-    e.preventDefault();const btn=e.submitter;btn.disabled=true;
+    e.preventDefault(); const btn=e.submitter; btn.disabled=true;
     try{
-      const client=ready(),identifier=$("loginIdentifier").value.trim(),password=$("loginPassword").value;
+      const client=ready(), identifier=$("loginIdentifier").value.trim(), password=$("loginPassword").value;
       if(identifier.includes("@")){
-        const {error}=await client.auth.signInWithPassword({email:identifier,password});
-        if(error)throw error;
+        const {error}=await client.auth.signInWithPassword({email:identifier,password}); if(error) throw error;
       }else{
         const {data,error}=await client.functions.invoke("login",{body:{identifier,password}});
-        if(error)throw error;
-        if(!data||!data.access_token||!data.refresh_token)throw new Error("A função login não retornou uma sessão válida. Confira se a Edge Function login está publicada.");
-        const {error:sessionError}=await client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
-        if(sessionError)throw sessionError;
+        if(error) throw error;
+        if(!data || !data.access_token || !data.refresh_token) throw new Error("A função login não retornou uma sessão válida. Confira se a Edge Function login está publicada.");
+        const {error:sessionError}=await client.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token}); if(sessionError) throw sessionError;
       }
-      message("authMessage","Login realizado com sucesso!");
-      await loadSession();
+      message("authMessage","Login realizado com sucesso!"); await loadSession(); await loadLevels();
     }catch(err){message("authMessage",err.message||String(err),true)}
     finally{btn.disabled=false}
   });
-
   async function loadSession(){
     const client=ready(),{data:{session}}=await client.auth.getSession();
-    currentUser=session?.user||null;
+    currentUser=session?.user||null; staff=false;
     $("accountBar").classList.toggle("hidden",!currentUser);
-    $("authForms").classList.toggle("hidden",!!currentUser);
     $("accountName").textContent=currentUser?"Conectado: "+(currentUser.user_metadata?.username||currentUser.email):"";
+    if(currentUser){
+      const {data}=await client.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+      staff=!!data && ["moderator","admin","owner"].includes(data.role);
+    }
   }
   $("logoutButton").addEventListener("click",async()=>{
-    try{
-      const {error}=await ready().auth.signOut();if(error)throw error;
-      currentUser=null;$("accountBar").classList.add("hidden");$("authForms").classList.remove("hidden");
-      message("authMessage","Você saiu da conta.");
-    }catch(err){message("authMessage",err.message||String(err),true)}
+    try{const {error}=await ready().auth.signOut();if(error)throw error;currentUser=null;staff=false;$("accountBar").classList.add("hidden");message("authMessage","Você saiu da conta.");await loadLevels();}
+    catch(err){message("authMessage",err.message,true)}
   });
-
-  function renderLevels(){
-    const term=$("searchLevels").value.trim().toLowerCase();
-    const filtered=allLevels.filter(level=>
-      (level.name||"").toLowerCase().includes(term)||(level.creator||"").toLowerCase().includes(term)
-    );
-    $("levelsList").innerHTML="";
-    if(!filtered.length){
-      $("levelsList").innerHTML='<div class="empty">Nenhum nível aprovado encontrado.</div>';
-      return;
-    }
-    filtered.forEach((level,index)=>{
-      const card=document.createElement("article");card.className="level-card";
-      if(level.thumbnail_url){
-        const img=document.createElement("img");img.className="thumb";img.src=level.thumbnail_url;img.alt="Thumbnail de "+(level.name||"nível");
-        img.loading="lazy";img.onerror=()=>{const fallback=document.createElement("div");fallback.className="thumb";fallback.textContent="PDR LIST";img.replaceWith(fallback)};
-        card.appendChild(img);
-      }else{
-        const fallback=document.createElement("div");fallback.className="thumb";fallback.textContent="PDR LIST";card.appendChild(fallback);
-      }
-      const info=document.createElement("div");info.className="level-info";
-      const title=document.createElement("div");title.className="level-title";
-      const position=level.position==null?index+1:level.position;
-      title.textContent="#"+position+" — "+(level.name||"Sem nome");
-      const meta=document.createElement("div");meta.className="level-meta";
-      meta.textContent="Publicado por "+(level.creator||"Não informado");
-      const sub=document.createElement("div");sub.className="level-sub";
-      sub.textContent=(level.verifier?"Verificado por "+level.verifier+" · ":"")+(level.difficulty||"Dificuldade não informada")+" · ID "+(level.gd_id||"—");
-      const pill=document.createElement("span");pill.className="pill";pill.textContent=category==="dedicated"?"DEDICATED LEVEL":"PDR LEVEL";
-      info.append(title,meta,sub,pill);card.appendChild(info);$("levelsList").appendChild(card);
+  function safeImageUrl(url){return typeof url==="string" && /^https:\/\/.+/i.test(url) ? url : ""}
+  async function uploadThumbnail(levelId, file){
+    if(!currentUser) throw new Error("Entre na sua conta para enviar uma imagem.");
+    if(!file) return null;
+    if(!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("Escolha uma imagem PNG, JPG ou WEBP.");
+    if(file.size>5*1024*1024) throw new Error("A imagem precisa ter até 5 MB.");
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const path=`${currentUser.id}/${levelId}-${Date.now()}.${ext}`;
+    const client=ready();
+    const {error:uploadError}=await client.storage.from(BUCKET).upload(path,file,{contentType:file.type,upsert:false});
+    if(uploadError) throw uploadError;
+    const {data}=client.storage.from(BUCKET).getPublicUrl(path);
+    const {error:updateError}=await client.rpc("set_level_thumbnail",{p_level_id:levelId,p_thumbnail_url:data.publicUrl});
+    if(updateError) throw updateError;
+    return data.publicUrl;
+  }
+  async function chooseAndChangeThumbnail(levelId, button){
+    if(!currentUser){message("authMessage","Entre na sua conta para trocar uma thumbnail.",true);return;}
+    const picker=document.createElement("input");picker.type="file";picker.accept="image/png,image/jpeg,image/webp";
+    picker.addEventListener("change",async()=>{
+      const file=picker.files?.[0];if(!file)return;
+      button.disabled=true;button.textContent="Enviando...";
+      try{await uploadThumbnail(levelId,file);message("submitMessage","Thumbnail atualizada com sucesso!");await loadLevels();}
+      catch(err){message("submitMessage",err.message||String(err),true)}
+      finally{button.disabled=false;button.textContent="Trocar thumbnail"}
     });
+    picker.click();
   }
-
   async function loadLevels(){
-    $("levelsMessage").textContent="Carregando níveis...";
-    $("levelsList").innerHTML="";
+    $("levelsMessage").textContent="Carregando níveis...";$("levelsList").innerHTML="";
     try{
-      const {data,error}=await ready().from("levels")
-        .select("id,gd_id,name,creator,verifier,difficulty,position,category,thumbnail_url")
-        .eq("status","approved").eq("category",category)
-        .order("position",{ascending:true,nullsFirst:false});
+      const {data,error}=await ready().from("levels").select("id,gd_id,name,creator,verifier,difficulty,position,category,thumbnail_url,submitted_by").eq("status","approved").eq("category",category).order("position",{ascending:true});
       if(error)throw error;
-      allLevels=data||[];
-      $("levelsMessage").textContent=allLevels.length?`${allLevels.length} nível(is) aprovado(s).`:"Ainda não há níveis aprovados nesta categoria.";
-      renderLevels();
-    }catch(err){
-      $("levelsMessage").textContent="Erro ao carregar níveis: "+(err.message||String(err));
-    }
+      $("levelsMessage").textContent=data.length?`${data.length} nível(is) aprovado(s).`:"Ainda não há níveis aprovados nesta categoria.";
+      data.forEach(level=>{
+        const div=document.createElement("div");div.className="level";
+        const img=document.createElement("img");img.className="thumb";img.alt="Thumbnail de "+(level.name||"nível");img.src=safeImageUrl(level.thumbnail_url)||"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='100%25' height='100%25' fill='%23100b0d'/%3E%3Ctext x='50%25' y='50%25' fill='%23bdaeb2' text-anchor='middle' dominant-baseline='middle' font-size='18'%3EPDR LIST%3C/text%3E%3C/svg%3E";
+        const info=document.createElement("div");info.className="level-info";
+        const title=document.createElement("h3");title.textContent=level.name||"Sem nome";
+        const detail=document.createElement("div");detail.className="muted";detail.textContent=`#${level.position||"—"} · Criador: ${level.creator||"Não informado"} · ID: ${level.gd_id||"—"} · ${level.difficulty||"Dificuldade não informada"}`;
+        const pill=document.createElement("span");pill.className="pill";pill.textContent=level.verifier?"Verificado por "+level.verifier:"PDR List";
+        info.append(title,detail,pill);
+        if(currentUser && (staff || level.submitted_by===currentUser.id)){
+          const actions=document.createElement("div");actions.className="thumb-actions";
+          const change=document.createElement("button");change.type="button";change.className="secondary";change.textContent="Trocar thumbnail";
+          change.addEventListener("click",()=>chooseAndChangeThumbnail(level.id,change));actions.append(change);info.append(actions);
+        }
+        div.append(img,info);$("levelsList").appendChild(div);
+      });
+    }catch(err){$("levelsMessage").textContent="Erro ao carregar níveis: "+(err.message||String(err))}
   }
-
-  function setCategory(next){
-    category=next;
-    const dedicated=category==="dedicated";
-    $("dedicatedTab").classList.toggle("active",dedicated);
-    $("pdrTab").classList.toggle("active",!dedicated);
-    $("listTitle").textContent=dedicated?"Dedicated Levels":"PDR Levels";
-    $("listSubtitle").textContent=dedicated?"Níveis dedicados ao PDR":"Níveis criados pelo PDR";
-    $("searchLevels").value="";
-    loadLevels();
-  }
-  $("dedicatedTab").addEventListener("click",()=>setCategory("dedicated"));
-  $("pdrTab").addEventListener("click",()=>setCategory("pdr"));
+  $("dedicatedTab").addEventListener("click",()=>{category="dedicated";$("dedicatedTab").classList.remove("secondary");$("pdrTab").classList.add("secondary");loadLevels()});
+  $("pdrTab").addEventListener("click",()=>{category="pdr";$("pdrTab").classList.remove("secondary");$("dedicatedTab").classList.add("secondary");loadLevels()});
   $("refreshButton").addEventListener("click",loadLevels);
-  $("searchLevels").addEventListener("input",renderLevels);
-  $("accountTab").addEventListener("click",()=>$("accountPanel").scrollIntoView({behavior:"smooth"}));
-
+  $("newLevelImage").addEventListener("change",()=>{$("newImageName").textContent=$("newLevelImage").files?.[0]?.name||"Nenhuma imagem selecionada."});
   $("levelForm").addEventListener("submit",async e=>{
     e.preventDefault();const btn=e.submitter;btn.disabled=true;
     try{
       const client=ready();await loadSession();
       if(!currentUser)throw new Error("Entre na sua conta antes de enviar um nível.");
-      const thumbnail=$("levelThumbnail").value.trim();
-      const payload={
-        gd_id:$("levelId").value.trim(),name:$("levelName").value.trim(),
-        creator:$("levelCreator").value.trim(),verifier:$("levelVerifier").value.trim()||null,
-        difficulty:$("levelDifficulty").value,category:$("levelCategory").value,
-        thumbnail_url:thumbnail||null,status:"pending"
-      };
-      const {error}=await client.from("levels").insert(payload);
+      const payload={gd_id:$("levelId").value.trim(),name:$("levelName").value.trim(),creator:$("levelCreator").value.trim(),verifier:$("levelVerifier").value.trim()||null,difficulty:$("levelDifficulty").value,category:$("levelCategory").value,status:"pending",submitted_by:currentUser.id};
+      const {data,error}=await client.from("levels").insert(payload).select("id").single();
       if(error)throw error;
-      message("submitMessage","Nível enviado! Ele ficará pendente até ser aprovado pela moderação.");
-      $("levelForm").reset();
+      const file=$("newLevelImage").files?.[0];
+      if(file){
+        try{await uploadThumbnail(data.id,file);message("submitMessage","Nível enviado para análise e thumbnail salva!");}
+        catch(imgErr){message("submitMessage","Nível enviado para análise, mas a thumbnail não foi salva: "+(imgErr.message||String(imgErr)),true);}
+      }else message("submitMessage","Nível enviado! Ele ficará pendente até ser aprovado pela moderação.");
+      $("levelForm").reset();$("newImageName").textContent="Nenhuma imagem selecionada.";
     }catch(err){message("submitMessage",err.message||String(err),true)}
     finally{btn.disabled=false}
   });
-
   (async()=>{try{await loadSession();await loadLevels()}catch(err){$("levelsMessage").textContent=err.message||String(err)}})();
 })();
 </script>
